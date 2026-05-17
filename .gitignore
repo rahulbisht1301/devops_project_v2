@@ -1,0 +1,30 @@
+# Python bytecode and caches.
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local environment files.
+.env
+.venv/
+venv/
+
+# Build and packaging artifacts.
+dist/
+build/
+*.egg-info/
+
+# Terraform state and cache.
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Jenkins and Docker artifacts.
+jenkins_home/
+*.log
+
+# OS noise.
+Thumbs.db
+Desktop.ini
+

@@ -1,0 +1,28 @@
+services:
+  app:
+    # Build the FastAPI app locally for quick development and testing.
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: house-price-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  jenkins:
+    # Use the official Jenkins controller image for local experimentation.
+    image: jenkins/jenkins:lts-jdk17
+    container_name: house-price-jenkins
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      # Persist Jenkins state so plugins, jobs, and credentials survive restarts.
+      - jenkins_home:/var/jenkins_home
+      # Mount the host Docker socket so Jenkins can build images without DinD.
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:
+

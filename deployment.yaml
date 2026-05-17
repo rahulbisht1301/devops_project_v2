@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: house-price-api
+  labels:
+    app: house-price-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: house-price-api
+  template:
+    metadata:
+      labels:
+        app: house-price-api
+    spec:
+      containers:
+        - name: house-price-api
+          # Pull the DockerHub image that Jenkins builds and publishes.
+          image: yourdockerhubusername/house-price-api:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          env:
+            # This keeps the app port explicit inside the container.
+            - name: PORT
+              value: "8000"
+
